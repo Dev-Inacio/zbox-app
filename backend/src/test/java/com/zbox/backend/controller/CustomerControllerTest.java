@@ -32,10 +32,6 @@ class CustomerControllerTest extends AbstractControllerTest {
             {"name": "Joao Silva", "type": "PERSON"}
             """;
 
-    // ---------------------------------------------------------------
-    // POST /api/customers
-    // ---------------------------------------------------------------
-
     @Test
     void criar_valido_devolve201ComLocation() throws Exception {
         when(customerService.create(any(CustomerRequest.class), eq("admin"))).thenReturn(clienteResponse(7L));
@@ -115,10 +111,6 @@ class CustomerControllerTest extends AbstractControllerTest {
                 .andExpect(jsonPath("$.message").value("Erro interno. Tente novamente mais tarde."));
     }
 
-    // ---------------------------------------------------------------
-    // GET /api/customers/{id}
-    // ---------------------------------------------------------------
-
     @Test
     void buscarPorId_inexistente_devolve404() throws Exception {
         when(customerService.findById(99L))
@@ -137,10 +129,6 @@ class CustomerControllerTest extends AbstractControllerTest {
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.code").value("INVALID_PARAMETER"));
     }
-
-    // ---------------------------------------------------------------
-    // GET /api/customers (listagem)
-    // ---------------------------------------------------------------
 
     @Test
     void listar_semParametros_usaPadroes() throws Exception {
@@ -162,10 +150,6 @@ class CustomerControllerTest extends AbstractControllerTest {
                 .andExpect(jsonPath("$.code").value("INVALID_PARAMETER"));
     }
 
-    // ---------------------------------------------------------------
-    // GET /api/customers/duplicates
-    // ---------------------------------------------------------------
-
     @Test
     void duplicados_semParametros_devolveListaVazia() throws Exception {
         when(customerService.findDuplicates(null, null, null)).thenReturn(List.of());
@@ -174,10 +158,6 @@ class CustomerControllerTest extends AbstractControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(0));
     }
-
-    // ---------------------------------------------------------------
-    // PATCH /api/customers/{id}/deactivate e /activate (@PreAuthorize)
-    // ---------------------------------------------------------------
 
     @Test
     void desativar_admin_devolve200() throws Exception {

@@ -25,9 +25,6 @@ class CustomerRepositoryTest {
     @Autowired
     private CustomerRepository customerRepository;
 
-    // ---------------------------------------------------------------
-    // MASSA DE TESTE
-    // ---------------------------------------------------------------
 
     private Customer salvarCliente(String nome, CustomerType tipo, CustomerStatus status, String telefone, String whatsapp, String cidade) {
         Customer customer = new Customer();
@@ -50,10 +47,6 @@ class CustomerRepositoryTest {
     private Customer salvarClienteSimples(String nome) {
         return salvarCliente(nome, CustomerType.PERSON, CustomerStatus.ACTIVE, null, null, null);
     }
-
-    // ---------------------------------------------------------------
-    // search
-    // ---------------------------------------------------------------
 
     @Test
     void search_semFiltros_devolveTodos() {
@@ -154,9 +147,6 @@ class CustomerRepositoryTest {
         assertEquals(2, resultado.getTotalPages());
     }
 
-    // ---------------------------------------------------------------
-    // findDuplicates
-    // ---------------------------------------------------------------
 
     @Test
     void findDuplicates_porTelefone_encontraOCliente() {

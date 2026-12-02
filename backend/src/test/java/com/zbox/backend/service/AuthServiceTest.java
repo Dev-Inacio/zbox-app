@@ -41,10 +41,6 @@ class AuthServiceTest {
     @InjectMocks
     private AuthService authService;
 
-    // ---------------------------------------------------------------
-    // MASSA DE TESTE
-    // ---------------------------------------------------------------
-
     private LoginRequest montarLoginRequest() {
         LoginRequest request = new LoginRequest();
         request.setEmail(LOGIN);
@@ -59,10 +55,6 @@ class AuthServiceTest {
         usuario.setRole(Role.ADMIN);
         return usuario;
     }
-
-    // ---------------------------------------------------------------
-    // login
-    // ---------------------------------------------------------------
 
     @Test
     void login_valido_devolveTokenEDadosDoUsuario() {

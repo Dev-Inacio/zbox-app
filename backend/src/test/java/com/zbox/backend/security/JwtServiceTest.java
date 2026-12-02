@@ -14,11 +14,7 @@ class JwtServiceTest {
     private static final String SEGREDO_A = "A".repeat(64);
     private static final String SEGREDO_B = "B".repeat(64);
 
-    // ---------------------------------------------------------------
-    // MASSA DE TESTE
-    // ---------------------------------------------------------------
 
-    // JwtService le segredo e expiracao por @Value, entao aqui preenchemos na mao
     private JwtService criarJwtService(String segredo, long expiracaoSegundos) {
         JwtService jwtService = new JwtService();
         ReflectionTestUtils.setField(jwtService, "jwtSecret", segredo);
@@ -26,10 +22,6 @@ class JwtServiceTest {
         jwtService.init();
         return jwtService;
     }
-
-    // ---------------------------------------------------------------
-    // gerarToken / extrairUsuario
-    // ---------------------------------------------------------------
 
     @Test
     void gerarToken_extrairUsuario_devolveOMesmoUsuario() {
@@ -88,9 +80,6 @@ class JwtServiceTest {
         assertThrows(JwtException.class, () -> jwtService.extrairUsuario("isso-nao-e-um-token"));
     }
 
-    // ---------------------------------------------------------------
-    // getExpiracaoSegundos
-    // ---------------------------------------------------------------
 
     @Test
     void getExpiracaoSegundos_devolveOValorConfigurado() {

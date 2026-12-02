@@ -34,9 +34,6 @@ class QuoteControllerTest extends AbstractControllerTest {
             {"items": [{"description": "Janela de correr", "chargeType": "UNIT", "quantity": 2, "unit": "un", "unitPriceCents": 50000}]}
             """;
 
-    // ---------------------------------------------------------------
-    // POST /api/quotes
-    // ---------------------------------------------------------------
 
     @Test
     void criar_valido_devolve201ComLocation() throws Exception {
@@ -91,9 +88,6 @@ class QuoteControllerTest extends AbstractControllerTest {
                 .andExpect(jsonPath("$.code").value("CUSTOMER_INACTIVE"));
     }
 
-    // ---------------------------------------------------------------
-    // GET /api/quotes, /api/quotes/{id}, /api/quotes/counts
-    // ---------------------------------------------------------------
 
     @Test
     void buscarPorId_comVersao_repassaAVersaoParaOService() throws Exception {
@@ -151,9 +145,6 @@ class QuoteControllerTest extends AbstractControllerTest {
                 .andExpect(jsonPath("$.DRAFT").value(2));
     }
 
-    // ---------------------------------------------------------------
-    // PUT /api/quotes/{id}
-    // ---------------------------------------------------------------
 
     @Test
     void atualizar_valido_devolve200() throws Exception {
@@ -203,10 +194,6 @@ class QuoteControllerTest extends AbstractControllerTest {
                 .andExpect(jsonPath("$.code").value("QUOTE_NOT_EDITABLE"));
     }
 
-    // ---------------------------------------------------------------
-    // POST /api/quotes/{id}/confirm, back-to-draft
-    // ---------------------------------------------------------------
-
     @Test
     void confirmar_valido_devolve200() throws Exception {
         when(quoteService.confirm(1L, "admin")).thenReturn(orcamentoResponse(1L));
@@ -243,9 +230,6 @@ class QuoteControllerTest extends AbstractControllerTest {
                 .andExpect(status().isOk());
     }
 
-    // ---------------------------------------------------------------
-    // POST /api/quotes/{id}/dispatches, approve, reject, cancel
-    // ---------------------------------------------------------------
 
     @Test
     void despachar_valido_devolve200() throws Exception {
@@ -305,10 +289,6 @@ class QuoteControllerTest extends AbstractControllerTest {
                 .andExpect(jsonPath("$.code").value("MALFORMED_REQUEST"));
     }
 
-    // ---------------------------------------------------------------
-    // POST /api/quotes/{id}/versions
-    // ---------------------------------------------------------------
-
     @Test
     void criarVersao_semCorpo_devolve201ComLocation() throws Exception {
         when(quoteService.createVersion(eq(1L), isNull(), eq("admin"))).thenReturn(orcamentoResponse(2L));
@@ -317,10 +297,6 @@ class QuoteControllerTest extends AbstractControllerTest {
                 .andExpect(status().isCreated())
                 .andExpect(header().string("Location", "/api/quotes/2"));
     }
-
-    // ---------------------------------------------------------------
-    // Erros gerais
-    // ---------------------------------------------------------------
 
     @Test
     void metodoNaoPermitido_devolve405() throws Exception {

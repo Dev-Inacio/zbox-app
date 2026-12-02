@@ -32,9 +32,6 @@ class QuoteRepositoryTest {
     @Autowired
     private CustomerRepository customerRepository;
 
-    // ---------------------------------------------------------------
-    // MASSA DE TESTE
-    // ---------------------------------------------------------------
 
     private Customer salvarCliente(String nome) {
         Customer customer = new Customer();
@@ -67,9 +64,6 @@ class QuoteRepositoryTest {
         return quoteRepository.search(search, status, customerId, since, QuoteStatus.SUPERSEDED, PAGINA);
     }
 
-    // ---------------------------------------------------------------
-    // findByNumberOrderByVersionAsc
-    // ---------------------------------------------------------------
 
     @Test
     void findByNumber_devolveAsVersoesEmOrdemCrescente() {
@@ -89,10 +83,6 @@ class QuoteRepositoryTest {
     void findByNumber_numeroInexistente_devolveListaVazia() {
         assertTrue(quoteRepository.findByNumberOrderByVersionAsc("999999").isEmpty());
     }
-
-    // ---------------------------------------------------------------
-    // search
-    // ---------------------------------------------------------------
 
     @Test
     void search_semFiltros_devolveTodosMenosSuperseded() {
@@ -182,9 +172,6 @@ class QuoteRepositoryTest {
         assertEquals("000001", resultado.getContent().get(0).getNumber());
     }
 
-    // ---------------------------------------------------------------
-    // countByStatus
-    // ---------------------------------------------------------------
 
     @Test
     void countByStatus_contaPorStatusEIgnoraSuperseded() {

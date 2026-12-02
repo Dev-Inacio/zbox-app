@@ -24,10 +24,6 @@ class NumberSequenceServiceTest {
     @InjectMocks
     private NumberSequenceService numberSequenceService;
 
-    // ---------------------------------------------------------------
-    // MASSA DE TESTE
-    // ---------------------------------------------------------------
-
     private NumberSequence montarSequencia(String nome, long ultimoNumero) {
         NumberSequence sequence = new NumberSequence();
         sequence.setName(nome);
@@ -40,10 +36,6 @@ class NumberSequenceServiceTest {
         verify(numberSequenceRepository).save(captor.capture());
         return captor.getValue();
     }
-
-    // ---------------------------------------------------------------
-    // next
-    // ---------------------------------------------------------------
 
     @Test
     void next_sequenciaNova_comecaEm000001() {

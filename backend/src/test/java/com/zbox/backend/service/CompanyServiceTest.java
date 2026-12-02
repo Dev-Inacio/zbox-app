@@ -50,9 +50,6 @@ class CompanyServiceTest {
     @InjectMocks
     private CompanyService companyService;
 
-    // ---------------------------------------------------------------
-    // MASSA DE TESTE
-    // ---------------------------------------------------------------
 
     private Company montarEmpresa() {
         Address address = new Address();
@@ -67,7 +64,6 @@ class CompanyServiceTest {
         return company;
     }
 
-    // Request igual aos dados de montarEmpresa(): nenhuma mudanca
     private CompanyRequest montarRequestIgualAEmpresa() {
         CompanyAddressRequest address = new CompanyAddressRequest();
         address.setCity("Manaus");
@@ -98,9 +94,6 @@ class CompanyServiceTest {
         return captor.getValue();
     }
 
-    // ---------------------------------------------------------------
-    // get
-    // ---------------------------------------------------------------
 
     @Test
     void get_semEmpresaCadastrada_devolveRespostaPadrao() {
@@ -120,10 +113,6 @@ class CompanyServiceTest {
 
         assertSame(esperada, companyService.get());
     }
-
-    // ---------------------------------------------------------------
-    // update
-    // ---------------------------------------------------------------
 
     @Test
     void update_primeiraVez_criaEmpresaEGravaLogCreated() {

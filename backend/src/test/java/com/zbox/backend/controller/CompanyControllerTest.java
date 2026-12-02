@@ -30,10 +30,6 @@ class CompanyControllerTest extends AbstractControllerTest {
                 new CompanyAddressResponse(null, null, null, null, null, "Manaus", "AM"));
     }
 
-    // ---------------------------------------------------------------
-    // GET /api/company
-    // ---------------------------------------------------------------
-
     @Test
     void buscar_comToken_devolve200() throws Exception {
         when(companyService.get()).thenReturn(empresaResponse());
@@ -49,10 +45,6 @@ class CompanyControllerTest extends AbstractControllerTest {
                 .andExpect(status().isUnauthorized())
                 .andExpect(jsonPath("$.code").value("UNAUTHORIZED"));
     }
-
-    // ---------------------------------------------------------------
-    // PUT /api/company (@PreAuthorize ADMIN ou MANAGER)
-    // ---------------------------------------------------------------
 
     @Test
     void atualizar_admin_devolve200() throws Exception {

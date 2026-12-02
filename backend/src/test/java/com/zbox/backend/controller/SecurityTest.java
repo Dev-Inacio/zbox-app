@@ -14,10 +14,6 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-/**
- * Testa o filtro JWT e a regra "toda rota exige token, menos o login".
- * Usa GET /api/customers/1 como rota protegida de exemplo.
- */
 class SecurityTest extends AbstractControllerTest {
 
     private static final String ROTA_PROTEGIDA = "/api/customers/1";

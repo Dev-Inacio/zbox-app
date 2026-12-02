@@ -63,10 +63,6 @@ class CustomerServiceTest {
     @InjectMocks
     private CustomerService customerService;
 
-    // ---------------------------------------------------------------
-    // MASSA DE TESTE (metodos auxiliares)
-    // ---------------------------------------------------------------
-
     private Customer montarCliente(CustomerStatus status) {
         Customer customer = new Customer();
         customer.setName("Joao Silva");
@@ -108,10 +104,6 @@ class CustomerServiceTest {
         assertEquals(esperado, exception.getErrorCode());
     }
 
-    // ---------------------------------------------------------------
-    // create
-    // ---------------------------------------------------------------
-
     @Test
     void create_valido_criaClienteAtivoEGravaLog() {
         CustomerRequest request = new CustomerRequest();
@@ -132,10 +124,6 @@ class CustomerServiceTest {
         assertEquals("Admin", captor.getValue().getUserName());
     }
 
-    // ---------------------------------------------------------------
-    // findById
-    // ---------------------------------------------------------------
-
     @Test
     void findById_existente_devolveResponseDoMapper() {
         Customer customer = montarCliente(CustomerStatus.ACTIVE);
@@ -154,10 +142,6 @@ class CustomerServiceTest {
 
         assertErro(ErrorCode.CUSTOMER_NOT_FOUND, () -> customerService.findById(99L));
     }
-
-    // ---------------------------------------------------------------
-    // update
-    // ---------------------------------------------------------------
 
     @Test
     void update_mudandoNome_gravaLogComCampoAlterado() {
@@ -195,10 +179,6 @@ class CustomerServiceTest {
         assertErro(ErrorCode.CUSTOMER_NOT_FOUND, () -> customerService.update(99L, new CustomerRequest(), LOGIN));
     }
 
-    // ---------------------------------------------------------------
-    // deactivate
-    // ---------------------------------------------------------------
-
     @Test
     void deactivate_ativo_viraInativoEGravaLog() {
         Customer customer = montarCliente(CustomerStatus.ACTIVE);
@@ -235,10 +215,6 @@ class CustomerServiceTest {
         assertErro(ErrorCode.CUSTOMER_NOT_FOUND, () -> customerService.deactivate(99L, LOGIN));
     }
 
-    // ---------------------------------------------------------------
-    // activate
-    // ---------------------------------------------------------------
-
     @Test
     void activate_inativo_viraAtivoELimpaDadosDeDesativacao() {
         Customer customer = montarCliente(CustomerStatus.INACTIVE);
@@ -270,9 +246,6 @@ class CustomerServiceTest {
         verify(customerAuditLogRepository, never()).save(any(CustomerAuditLog.class));
     }
 
-    // ---------------------------------------------------------------
-    // findAll
-    // ---------------------------------------------------------------
 
     @Test
     void findAll_pageNegativo_lancaErro() {
@@ -312,10 +285,6 @@ class CustomerServiceTest {
         assertEquals(100, captor.getValue().getPageSize());
     }
 
-    // ---------------------------------------------------------------
-    // getHistory
-    // ---------------------------------------------------------------
-
     @Test
     void getHistory_inexistente_lancaErro() {
         when(customerRepository.findById(99L)).thenReturn(Optional.empty());
@@ -335,10 +304,6 @@ class CustomerServiceTest {
 
         assertEquals(2, historico.size());
     }
-
-    // ---------------------------------------------------------------
-    // findDuplicates
-    // ---------------------------------------------------------------
 
     @Test
     void findDuplicates_semTelefoneEWhatsapp_devolveListaVaziaSemConsultar() {

@@ -26,11 +26,6 @@ import java.util.List;
 
 import static org.mockito.Mockito.when;
 
-/**
- * Base de todos os testes de controller.
- * Sobe a aplicacao inteira (seguranca, filtro JWT, handler de erros reais),
- * mas troca os services por mocks: aqui testamos HTTP, nao regra de negocio.
- */
 @SpringBootTest
 @AutoConfigureMockMvc
 abstract class AbstractControllerTest {
@@ -59,12 +54,6 @@ abstract class AbstractControllerTest {
     @MockitoBean
     protected UsuarioService usuarioService;
 
-    // ---------------------------------------------------------------
-    // MASSA DE TESTE COMPARTILHADA
-    // ---------------------------------------------------------------
-
-    // Devolve o valor do header Authorization para um usuario com o perfil pedido.
-    // O login do usuario e o nome do perfil em minusculo ("admin", "manager", "employee").
     protected String tokenDe(Role role) {
         String login = role.name().toLowerCase();
 

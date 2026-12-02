@@ -116,17 +116,14 @@ class QuoteServiceTest {
         return usuario;
     }
 
-    // Ensina so a busca (usado nos testes de erro)
     private void prepararBusca(Quote quote) {
         when(quoteRepository.findById(ID)).thenReturn(Optional.of(quote));
     }
 
-    // Ensina a resposta montada por buildResponse
     private void prepararResposta(Quote quote) {
         when(quoteRepository.findByNumberOrderByVersionAsc(NUMERO)).thenReturn(List.of(quote));
     }
 
-    // Ensina tudo que o caminho feliz usa (busca, save, resposta e usuario do log)
     private void prepararMocksDeSucesso(Quote quote) {
         prepararBusca(quote);
         prepararResposta(quote);
