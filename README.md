@@ -1,5 +1,7 @@
 # ZBox
 
+[![CI](https://github.com/Dev-Inacio/zbox-app/actions/workflows/ci.yml/badge.svg)](https://github.com/Dev-Inacio/zbox-app/actions/workflows/ci.yml)
+
 Sistema de gestão para serralheria e esquadrias: cadastro de clientes, dados da empresa e **orçamentos com cálculo por unidade ou por m², desconto, versionamento e histórico de auditoria**. Projeto real, construído para um cliente, com API REST em Java e interface em React.
 
 > **Status:** back-end com 4 de 7 marcos entregues (login, clientes, empresa e orçamentos). Pedidos, pagamentos e financeiro estão em desenvolvimento. Detalhes em [Status do projeto](#status-do-projeto).
